@@ -1,0 +1,33 @@
+{
+  "source": "https://s3.amazonaws.com/tripdata/202501-citibike-tripdata.zip",
+  "archive_sha256": "ed3b0138903960afe50386ab44fec8bf52d69474b26f5c0af83e648094aea096",
+  "files": [
+    {
+      "file": "202501-citibike-tripdata_1.csv",
+      "rows_read": 1000000,
+      "eligible_departures": 686144
+    },
+    {
+      "file": "202501-citibike-tripdata_2.csv",
+      "rows_read": 1000000,
+      "eligible_departures": 710173
+    },
+    {
+      "file": "202501-citibike-tripdata_3.csv",
+      "rows_read": 124475,
+      "eligible_departures": 86688
+    }
+  ],
+  "rows_read": 2124475,
+  "eligible_departures": 1483005,
+  "station_count": 741,
+  "station_name_rule": "first non-missing name in sorted file order",
+  "filters": "January 2025 starts, nonmissing station ID, latitude 40.70\u201340.80, longitude -74.02\u2013-73.93",
+  "ranking": "departure count descending, station ID ascending",
+  "candidate_counts": [
+    30,
+    60,
+    100
+  ],
+  "coordinate_rule": "mean of retained trip start coordinates per station"
+}

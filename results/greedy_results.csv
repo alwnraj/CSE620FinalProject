@@ -1,0 +1,7 @@
+candidates,hubs,weighted_distance_km,evaluations,search_seconds,hub_ids,hub_names
+30,3,1.5962463867659615,87,0.016120999999999996,6173.08;6948.10;5374.01,Broadway & W 25 St;Broadway & W 58 St;Norfolk St & Broome St
+30,5,1.2360746434907344,140,0.023847999999999994,6173.08;6948.10;5374.01;5340.01;6822.09,Broadway & W 25 St;Broadway & W 58 St;Norfolk St & Broome St;N 7 St & Driggs Ave;1 Ave & E 68 St
+60,3,1.57693891254515,177,0.03177824999999998,6173.08;6912.01;5593.01,Broadway & W 25 St;7 Ave & Central Park South;E 1 St & 1 Ave
+60,5,1.2017054057672265,290,0.04864883400000003,6173.08;6912.01;5593.01;5340.01;7020.02,Broadway & W 25 St;7 Ave & Central Park South;E 1 St & 1 Ave;N 7 St & Driggs Ave;E 77 St & 1 Ave
+100,3,1.5649850353391217,297,0.05155987499999998,6173.08;6839.15;5515.02,Broadway & W 25 St;Central Park S & Grand Army Plaza;E 2 St & Ave B
+100,5,1.2383064346310098,490,0.08057087499999993,6173.08;6839.15;5515.02;5340.01;7212.05,Broadway & W 25 St;Central Park S & Grand Army Plaza;E 2 St & Ave B;N 7 St & Driggs Ave;E 85 St & 3 Ave

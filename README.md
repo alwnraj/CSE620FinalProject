@@ -20,3 +20,11 @@ We will use the same prepared data for both algorithms. Trip counts are a proxy 
 Use `data/stations_january_2025.csv` for both algorithms. Each row is one station. `departure_count` is its demand weight, `demand_rank` is its rank by departures, and `candidate_30`, `candidate_60`, and `candidate_100` mark membership in each candidate set (1 means included). Read `station_id` as text.
 
 The file contains 741 stations from all three January CSV files. `data/stations_january_2025_summary.json` records the source and counts. To rebuild the station file from the downloaded archive, run `python3 prepare_stations.py /path/to/202501-citibike-tripdata.zip`.
+
+## Greedy search
+
+Run all six cases with `python3 greedy.py`. To save the results, run `python3 greedy.py --output results/greedy_results.csv`. For one case, use `python3 greedy.py --candidates 30 --hubs 3`.
+
+The output includes the selected station IDs, weighted average distance in kilometers, objective evaluations, and search time. The reported time excludes loading the data and building the distance matrix. Run the checks with `python3 -m unittest -v test_greedy`.
+
+`greedy_select` accepts demand weights and a distance matrix. The script currently calculates Haversine distances itself so it can run independently; we can connect it to the shared distance calculation when that is ready.

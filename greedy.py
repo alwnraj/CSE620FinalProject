@@ -1,8 +1,7 @@
 """Greedy selection of bike-share maintenance hubs.
 
 The selection function accepts a distance matrix so it can be used with the
-team's shared distance code. The CLI includes a Haversine implementation for
-running independently until that shared code is available.
+team's shared distance code. Both algorithms use shared.py.
 """
 import argparse
 import csv
@@ -14,12 +13,7 @@ EARTH_RADIUS_KM = 6371.0088
 DEFAULT_DATA = Path(__file__).resolve().parent / 'data' / 'stations_january_2025.csv'
 
 
-def haversine_km(lat1, lon1, lat2, lon2):
-    """Return great-circle distance in kilometers for two latitude/longitude pairs."""
-    lat1, lon1, lat2, lon2 = map(math.radians, (lat1, lon1, lat2, lon2))
-    a = (math.sin((lat2 - lat1) / 2) ** 2
-         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)
-    return 2 * EARTH_RADIUS_KM * math.asin(math.sqrt(min(1.0, max(0.0, a))))
+from shared import haversine_km, build_distance_matrix, weighted_mean
 
 
 def greedy_select(distances, weights, hub_count):
@@ -44,7 +38,6 @@ def greedy_select(distances, weights, hub_count):
 
     chosen = []
     nearest = [math.inf] * len(weights)
-    total_weight = sum(weights)
     evaluations = 0
     for _ in range(hub_count):
         best_index = None
@@ -52,9 +45,7 @@ def greedy_select(distances, weights, hub_count):
         for j in range(candidate_count):
             if j in chosen:
                 continue
-            weighted_sum = sum(w * min(nearest[i], row[j])
-                               for i, (w, row) in enumerate(zip(weights, distances)))
-            cost = weighted_sum / total_weight
+            cost = weighted_mean((min(nearest[i], row[j]) for i, row in enumerate(distances)), weights)
             evaluations += 1
             if cost < best_cost:
                 best_index, best_cost = j, cost
@@ -82,8 +73,7 @@ def run_case(stations, candidate_count, hub_count):
     if len(candidates) != candidate_count:
         raise ValueError('The station file has fewer candidates than requested.')
     weights = [station['departure_count'] for station in stations]
-    distances = [[haversine_km(s['latitude'], s['longitude'], c['latitude'], c['longitude'])
-                  for c in candidates] for s in stations]
+    distances = build_distance_matrix(stations, candidates)
     start = time.perf_counter()
     indices, cost, evaluations = greedy_select(distances, weights, hub_count)
     elapsed = time.perf_counter() - start
